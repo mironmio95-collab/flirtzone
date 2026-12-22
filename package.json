@@ -1,0 +1,12 @@
+{
+  "name": "flirtzone-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small backend for FlirtZone character chats",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
