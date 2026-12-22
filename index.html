@@ -1,11 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flirtzozone</title>
-</head>
-<body>
-  <h1>Flirtzozone</h1>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171329"><title>FlirtZone — Friendly Chats</title>
+<style>
+:root{color-scheme:dark;--bg:#100e1b;--panel:#1c1930;--panel2:#25213b;--pink:#ff6fae;--muted:#aaa5bd;--text:#f8f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#34204a 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+header{max-width:1050px;margin:auto;padding:24px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:1.5rem;font-weight:850}.logo span{color:var(--pink)}.tag{font-size:.8rem;color:var(--muted);border:1px solid #49415f;border-radius:99px;padding:6px 11px}
+main{max-width:1050px;margin:18px auto;padding:0 20px 40px;display:grid;grid-template-columns:290px 1fr;gap:18px}.panel{background:rgba(28,25,48,.94);border:1px solid #39334f;border-radius:22px;overflow:hidden}.side{padding:20px}.side h2{font-size:1rem;margin:0 0 14px}.intro{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.person{width:100%;display:flex;align-items:center;gap:12px;padding:12px;margin:7px 0;background:transparent;color:var(--text);border:1px solid transparent;border-radius:15px;text-align:left;cursor:pointer}.person:hover,.person.active{background:var(--panel2);border-color:#514568}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:linear-gradient(135deg,#ff9ac7,#9b8aff)}.person small{display:block;color:var(--muted)}.online{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#6ee7a0}
+.chat{display:flex;flex-direction:column;min-height:590px}.chathead{padding:17px 20px;border-bottom:1px solid #39334f;display:flex;align-items:center;gap:12px}.chathead h1{font-size:1rem;margin:0}.chathead small{color:var(--muted)}.messages{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:340px;max-height:460px;overflow:auto}.bubble{max-width:78%;padding:12px 15px;border-radius:17px;background:#302b47;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:linear-gradient(120deg,#8d5bd5,#c45191);align-self:flex-end}.bubble small{display:block;color:#e3d9f2;font-size:.7rem;margin-top:4px}
+.composer{padding:15px;border-top:1px solid #39334f;display:flex;gap:10px}.composer input{min-width:0;flex:1;background:#12101f;border:1px solid #49415f;border-radius:14px;padding:13px;color:white;font:inherit}.send{border:0;border-radius:14px;padding:0 19px;background:var(--pink);color:#241020;font-weight:800;cursor:pointer}.hint{padding:0 20px 15px;color:var(--muted);font-size:.78rem}
+@media(max-width:700px){main{grid-template-columns:1fr;margin-top:4px}.side{padding:14px}.people{display:flex;overflow:auto;gap:5px}.person{min-width:145px;margin:0}.chat{min-height:540px}.messages{max-height:none}.tag{font-size:.7rem}}
+</style></head>
+<body><header><div class="logo">Flirt<span>Zone</span> ✦</div><div class="tag">A friendly demo chat</div></header>
+<main><aside class="panel side"><h2>Choose a chat</h2><p class="intro">Meet the fictional characters and say hello.</p><div class="people">
+<button class="person active" data-name="Sophia" data-emoji="🌸"><span class="avatar">🌸</span><span><b>Sophia</b><small>Cheerful & creative</small></span><i class="online"></i></button>
+<button class="person" data-name="Mia" data-emoji="🎧"><span class="avatar">🎧</span><span><b>Mia</b><small>Music lover</small></span><i class="online"></i></button>
+<button class="person" data-name="Alex" data-emoji="🚀"><span class="avatar">🚀</span><span><b>Alex</b><small>Curious & adventurous</small></span><i class="online"></i></button>
+</div></aside><section class="panel chat"><div class="chathead"><span class="avatar" id="headEmoji">🌸</span><div><h1 id="headName">Sophia</h1><small>Fictional character · demo replies</small></div></div>
+<div class="messages" id="messages" aria-live="polite"><div class="bubble">Hey there! Welcome to FlirtZone. What have you been up to today?<small>Sophia · just now</small></div></div>
+<form class="composer" id="chatForm"><input id="messageInput" maxlength="300" placeholder="Write a friendly message…" autocomplete="off" aria-label="Your message"><button class="send" type="submit">Send</button></form><div class="hint">Demo only: messages stay in this browser page and are not sent to anyone.</div></section></main>
+<script>
+const replies={Sophia:["That sounds interesting! Tell me more 😊","What's something creative you've enjoyed lately?","I love a good conversation. What's on your mind?"],Mia:["Have you discovered any good songs lately? 🎶","Music makes almost any day better!","What's your favourite kind of music?"],Alex:["If you could visit anywhere, where would you go? 🌍","That's a cool idea! What got you interested in it?","I'm always curious to learn something new."]};
+let current="Sophia";const messages=document.getElementById("messages");
+function addMessage(text,mine=false){const bubble=document.createElement("div");bubble.className="bubble"+(mine?" mine":"");bubble.append(document.createTextNode(text));const meta=document.createElement("small");meta.textContent=mine?"You · just now":current+" · just now";bubble.append(meta);messages.append(bubble);messages.scrollTop=messages.scrollHeight}
+document.querySelectorAll(".person").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".person").forEach(x=>x.classList.remove("active"));button.classList.add("active");current=button.dataset.name;document.getElementById("headName").textContent=current;document.getElementById("headEmoji").textContent=button.dataset.emoji;messages.replaceChildren();addMessage("Hi! I'm "+current+". Nice to meet you. What would you like to chat about?")}));
+document.getElementById("chatForm").addEventListener("submit",event=>{event.preventDefault();const input=document.getElementById("messageInput"),value=input.value.trim();if(!value)return;addMessage(value,true);input.value="";const choices=replies[current],reply=choices[Math.floor(Math.random()*choices.length)];setTimeout(()=>addMessage(reply),450)});
+</script></body></html>
